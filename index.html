@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Ramo para Yoilin</title>
+<style>
+  body {
+    margin: 0;
+    overflow: hidden;
+    background: radial-gradient(circle at center, #6d3fa6, #3b1c66);
+  }
+  .decoracion {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .estrella, .corazon {
+    position: absolute;
+    font-size: 20px;
+    animation: orbitar 10s linear infinite;
+    opacity: 0.6;
+  }
+  .corazon { color: #ff7dcf; }
+  @keyframes orbitar {
+    from { transform: rotate(0deg) translateX(200px) rotate(0deg); }
+    to   { transform: rotate(360deg) translateX(200px) rotate(-360deg); }
+  }
+
+  .ramo {
+    position: relative;
+    width: 300px;
+    height: 400px;
+    margin: 120px auto 0;
+    z-index: 2;
+  }
+
+  .tulipan {
+    position: absolute;
+    bottom: 130px;
+    width: 50px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: crecer 3s ease-out forwards, balancear 2s ease-in-out infinite alternate;
+    transform-origin: bottom center;
+  }
+  .tallo {
+    width: 6px;
+    height: 120px;
+    background: #2e8b57;
+    border-radius: 3px;
+  }
+  .hoja {
+    width: 20px;
+    height: 10px;
+    background: #2e8b57;
+    border-radius: 20px 0;
+    position: absolute;
+    bottom: 40px;
+    left: 20px;
+    transform: rotate(-30deg);
+  }
+  .flor {
+    position: relative;
+    width: 40px;
+    height: 40px;
+    margin-bottom: 5px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    animation: abrir 2s ease-out forwards;
+  }
+  .petalo {
+    position: absolute;
+    bottom: 0;
+    width: 20px;
+    height: 30px;
+    background: #ffd700;
+    border-radius: 10px 10px 0 0;
+    transform-origin: bottom center;
+  }
+  .petalo.centro { z-index: 3; }
+  .petalo.izq   { transform: rotate(-25deg); left: 2px; z-index: 2; }
+  .petalo.der   { transform: rotate(25deg); right: 2px; z-index: 2; }
+
+  @keyframes crecer {
+    from { transform: scaleY(0); opacity: 0; }
+    to { transform: scaleY(1); opacity: 1; }
+  }
+  @keyframes balancear {
+    from { transform: rotate(-2deg); }
+    to { transform: rotate(2deg); }
+  }
+  @keyframes abrir {
+    0% { transform: scaleY(0.5); opacity: 0; }
+    100% { transform: scaleY(1); opacity: 1; }
+  }
+
+  .envoltura {
+    position: absolute;
+    bottom: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 220px;
+    height: 140px;
+    background: #c9a3f5;
+    border-radius: 0 0 100px 100px;
+    z-index: -1;
+  }
+
+  .lazo {
+    position: absolute;
+    bottom: 70px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 180px;
+    height: 40px;
+    background: #7dd6ff;
+    border-radius: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .lazo svg {
+    position: absolute;
+    top: -35px;
+    width: 200px;
+    height: 80px;
+    overflow: visible;
+  }
+  .lazo textPath {
+    font-family: cursive;
+    font-size: 14px;
+    fill: #333;
+  }
+
+  .carta {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: 320px;
+    background: #fff0fa;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 0 20px #ffb5f5;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+    text-align: center;
+  }
+  .carta h2 { color: #6d3fa6; }
+  .carta p { color: #333; font-family: 'Comic Sans MS', cursive; }
+
+  .botones {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 15px;
+    z-index: 5;
+  }
+  button {
+    background: #ffb5f5;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 15px;
+    cursor: pointer;
+    font-family: sans-serif;
+  }
+</style>
+</head>
+<body>
+
+<div class="decoracion" id="decoracion"></div>
+
+<div class="ramo" id="ramo">
+  <!-- 5 tulipanes amarillos -->
+  <div class="tulipan" style="left:10px;">
+    <div class="flor">
+      <div class="petalo izq"></div>
+      <div class="petalo centro"></div>
+      <div class="petalo der"></div>
+    </div>
+    <div class="hoja"></div><div class="tallo"></div>
+  </div>
+  <div class="tulipan" style="left:65px;">
+    <div class="flor">
+      <div class="petalo izq"></div>
+      <div class="petalo centro"></div>
+      <div class="petalo der"></div>
+    </div>
+    <div class="hoja"></div><div class="tallo"></div>
+  </div>
+  <div class="tulipan" style="left:120px;">
+    <div class="flor">
+      <div class="petalo izq"></div>
+      <div class="petalo centro"></div>
+      <div class="petalo der"></div>
+    </div>
+    <div class="hoja"></div><div class="tallo"></div>
+  </div>
+  <div class="tulipan" style="left:175px;">
+    <div class="flor">
+      <div class="petalo izq"></div>
+      <div class="petalo centro"></div>
+      <div class="petalo der"></div>
+    </div>
+    <div class="hoja"></div><div class="tallo"></div>
+  </div>
+  <div class="tulipan" style="left:230px;">
+    <div class="flor">
+      <div class="petalo izq"></div>
+      <div class="petalo centro"></div>
+      <div class="petalo der"></div>
+    </div>
+    <div class="hoja"></div><div class="tallo"></div>
+  </div>
+
+  <div class="envoltura"></div>
+
+  <div class="lazo">
+    <svg viewBox="0 0 200 80">
+      <path id="curva" d="M10,60 Q100,10 190,60" fill="transparent"/>
+      <text><textPath href="#curva" startOffset="50%" text-anchor="middle">Para mi esposa Yoilin</textPath></text>
+    </svg>
+  </div>
+</div>
+
+<div class="botones">
+  <button onclick="toggleMusica()">🎵 Música</button>
+  <button onclick="mostrarCarta()">💌 Carta</button>
+  <button id="btnGif">📸 Exportar GIF</button>
+  <button id="btnVideo">🎬 Exportar Video</button>
+</div>
+
+<div class="carta" id="carta">
+  <h2>💖 Para ti 💖</h2>
+  <p>Muchas gracias por existir, eres mi motivo de sonreír cada día y aunque no lo parezca te amoo por sobretoda las cosas y te adoro como nunca, eres mi esposa y la mejor chica y mujer de este mundo para mi 💜💙</p>
+  <button onclick="cerrarCarta()">Cerrar</button>
+</div>
+
+<audio id="musica" src="mi-musica.mp3"></audio>
+
+<!-- Librerías externas -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gifshot/0.3.2/gifshot.min.js"></script>
+
+<script>
+  function toggleMusica() {
+    const m = document.getElementById('musica');
+    if (m.paused) m.play(); else m.pause();
+  }
+  function mostrarCarta() {
+    document.getElementById('carta').style.display = 'block';
+  }
+  function cerrarCarta() {
+    document.getElementById('carta').style.display = 'none';
+  }
+
+  const deco = document.getElementById('decoracion');
+  const simbolos = ['⭐','💜','💙','💖'];
+  for (let i=0;i<20;i++){
+    const e = document.createElement('div');
+    e.className = (Math.random()>0.5?'estrella':'corazon');
+    e.textContent = simbolos[Math.floor(Math.random()*simbolos.length)];
+    e.style.top = Math.random()*100+'%';
+    e.style.left = Math.random()*100+'%';
+    e.style.animationDuration = (5+Math.random()*10)+'s';
+    deco.appendChild(e);
+  }
+
+  // Exportar GIF
+  document.getElementById('btnGif').addEventListener('click', () => {
+    html2canvas(document.getElementById('ramo')).then(canvas => {
+      gifshot.createGIF({
+        images: [canvas.toDataURL()],
+        gifWidth: 300,
+        gifHeight: 400
+      }, function (obj) {
+        if (!obj.error) {
+          const link = document.createElement('a');
+          link.href = obj.image;
+          link.download = 'ramo.gif';
+          link.click();
+        }
+      });
+    });
+  });
+
+  // Exportar Video MP4 con audio
+  document.getElementById('btnVideo').addEventListener('click', async () => {
+    const canvas = await html2canvas(document.body);
+    const stream = canvas.captureStream(30);
+    const audio = document.getElementById('musica').captureStream();
+    const combined = new MediaStream([...stream.getTracks(), ...audio.getTracks()]);
+
+    const recorder = new MediaRecorder(combined, { mimeType: 'video/mp4' });
+    const chunks = [];
+    recorder.ondataavailable = e => chunks.push(e.data);
+    recorder.onstop = () => {
+      const blob = new Blob(chunks, { type: 'video/mp4' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'ramo.mp4';
+      link.click();
+    };
+    recorder.start();
+    setTimeout(() => recorder.stop(), 5000);
+  });
+</script>
+
+</body>
+</html>
